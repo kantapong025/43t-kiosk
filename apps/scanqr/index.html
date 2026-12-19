@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027 — Live Polaroid Photo Wall (4K Display)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Prompt:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Prompt:wght@400;500;600;700&display=swap" /></noscript>
+
+  <link rel="stylesheet" href="wall.css" />
+</head>
+<body>
+  <div id="viewport">
+    <main id="stage" class="stage" aria-label="New Year Live Polaroid Photo Wall">
+
+      <!-- Deep Festive New Year Backdrop -->
+      <div class="wall-bg" aria-hidden="true"></div>
+      <div class="fairy-bar" aria-hidden="true">
+        <span class="fbulb"></span><span class="fbulb"></span><span class="fbulb"></span>
+        <span class="fbulb"></span><span class="fbulb"></span><span class="fbulb"></span>
+        <span class="fbulb"></span><span class="fbulb"></span><span class="fbulb"></span>
+        <span class="fbulb"></span><span class="fbulb"></span><span class="fbulb"></span>
+      </div>
+
+      <!-- Top Header -->
+      <header class="wall-header">
+        <div class="header-top-row">
+          <div class="live-badge" id="liveBadge">
+            <span class="live-dot"></span>
+            <span>LIVE NEW YEAR PHOTO WALL</span>
+          </div>
+          <div class="count-badge">
+            <span>📸</span>
+            <strong id="photoCount">0</strong>
+            <span>ความทรงจำปีใหม่</span>
+          </div>
+        </div>
+
+        <h1 class="wall-title">Happy New Year 2027</h1>
+        <p class="wall-subtitle">ร่วมส่งรูปเซลฟี่และคำอวยพรปีใหม่ ขึ้นจอยักษ์แบบเรียลไทม์!</p>
+      </header>
+
+      <!-- Live 2x3 Polaroid Wall Stage -->
+      <section class="polaroid-stage" aria-live="polite">
+        <div class="polaroid-grid" id="polaroidGrid">
+          <!-- 6 Polaroid Cards injected & auto-cycled by wall.js -->
+        </div>
+        <div class="page-dots" id="pageDots"></div>
+      </section>
+
+      <!-- Bottom Scan-to-Join QR Banner -->
+      <footer class="qr-dock">
+        <div class="qr-card-frame">
+          <div class="qr-box-white">
+            <canvas id="qrCanvas" width="236" height="236" aria-label="QR Code ส่งรูปขึ้นจอ"></canvas>
+          </div>
+          <div class="qr-scan-tag">SCAN ME</div>
+        </div>
+
+        <div class="qr-instructions">
+          <div class="qr-eyebrow">📱 ไม่ต้องโหลดแอป • สแกนด้วยกล้องมือถือได้เลย</div>
+          <h2 class="qr-headline">สแกนส่งรูปเซลฟี่ &amp; คำอวยพรปีใหม่!</h2>
+          <p class="qr-desc">
+            ถ่ายรูปเซลฟี่หรือเลือกรูปจากเครื่อง → เลือกกรอบโพลารอยด์ปีใหม่ → กดส่ง<br />
+            <strong>รูปและคำอวยพรของคุณจะเด้งโชว์ขึ้นจอยักษ์นี้ทันที!</strong>
+          </p>
+        </div>
+      </footer>
+
+      <!-- Hero LIVE Arrival Spotlight Overlay -->
+      <section class="spotlight-overlay" id="spotlightOverlay" aria-hidden="true">
+        <div class="spotlight-backdrop"></div>
+        <div class="spotlight-burst" id="spotlightBurst" aria-hidden="true"></div>
+
+        <div class="spotlight-banner">✨ NEW YEAR WISH JUST ARRIVED! ✨</div>
+
+        <div class="spotlight-polaroid frame-gold" id="spotlightCard">
+          <div class="sp-photo-wrap" id="spPhotoWrap">
+            <img id="spImg" alt="New Year Selfie" />
+            <div class="sp-emoji-badge" id="spEmoji">🎆</div>
+          </div>
+          <div class="sp-caption">
+            <p class="sp-message" id="spMessage"></p>
+            <div class="sp-author">
+              <span class="sp-name" id="spName"></span>
+              <span class="sp-year">• HNY 2027</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="qrcode.js" defer></script>
+  <script src="wall.js" defer></script>
+</body>
+</html>

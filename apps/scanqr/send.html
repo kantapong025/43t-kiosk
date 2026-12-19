@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ส่งรูปเซลฟี่ & คำอวยพรปีใหม่ 2027 ขึ้นจอยักษ์</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Prompt:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Prompt:wght@400;500;600;700&display=swap" /></noscript>
+
+  <style>
+    :root {
+      --bg: #070C1A;
+      --card: #111A33;
+      --gold-1: #FFFBEB;
+      --gold-2: #FBBF24;
+      --gold-3: #D97706;
+      --border: rgba(251, 191, 36, 0.34);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 0%, #19264C 0%, var(--bg) 55%);
+      color: #F8FAFC;
+      font-family: 'Prompt', system-ui, sans-serif;
+      padding: 18px 16px 40px;
+    }
+
+    .wrap {
+      max-width: 460px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 6px 0 2px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--gold-1);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      font-size: 14px;
+      color: #CBD5E1;
+      margin-top: 4px;
+    }
+
+    /* Live Polaroid Preview */
+    .preview-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .polaroid-preview {
+      width: 100%;
+      max-width: 310px;
+      border-radius: 18px;
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .frame-gold     { background: linear-gradient(180deg, #FFFDF7, #FEF3C7); border: 3px solid #F59E0B; color: #2A190B; }
+    .frame-crimson  { background: linear-gradient(180deg, #FFF5F5, #FEE2E2); border: 3px solid #EF4444; color: #450A0A; }
+    .frame-midnight { background: linear-gradient(180deg, #152242, #0D162D); border: 3px solid #38BDF8; color: #F8FAFC; }
+    .frame-rose     { background: linear-gradient(180deg, #FFF5FA, #FCE7F3); border: 3px solid #EC4899; color: #500724; }
+
+    .photo-slot {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0F172A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      color: #CBD5E1;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-slot.has-photo img { display: block; }
+    .photo-slot.has-photo .photo-placeholder { display: none; }
+
+    .photo-placeholder {
+      text-align: center;
+      padding: 16px;
+    }
+
+    .photo-placeholder .ph-icon { font-size: 46px; }
+    .photo-placeholder p { font-size: 13px; margin-top: 6px; color: #94A3B8; }
+
+    .preview-emoji {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(10, 15, 32, 0.8);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .preview-msg {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      min-height: 22px;
+      word-break: break-word;
+    }
+
+    .preview-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      opacity: 0.78;
+      font-weight: 500;
+    }
+
+    /* Form Panel */
+    .panel {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .camera-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-cam {
+      height: 48px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(251, 191, 36, 0.48);
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--gold-1);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn-cam.secondary {
+      border-color: rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      color: #E2E8F0;
+    }
+
+    .btn-cam:active { transform: scale(0.96); }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-2);
+      margin-bottom: 6px;
+    }
+
+    .input-el, .textarea-el {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(148, 163, 184, 0.3);
+      background: rgba(5, 10, 24, 0.85);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .input-el:focus, .textarea-el:focus { border-color: var(--gold-2); }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .preset-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.1);
+      color: var(--gold-1);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .frame-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .frame-btn {
+      height: 40px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #CBD5E1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .frame-btn.active {
+      border-color: var(--gold-2);
+      background: rgba(251, 191, 36, 0.2);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .dot-sw { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+    .emoji-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .emoji-btn {
+      height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .emoji-btn.active {
+      border-color: var(--gold-2);
+      background: rgba(251, 191, 36, 0.22);
+    }
+
+    .btn-submit {
+      width: 100%;
+      height: 54px;
+      border-radius: 999px;
+      border: 2px solid #FEF08A;
+      background: linear-gradient(135deg, #F97316 0%, #D97706 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-submit:active { transform: scale(0.98); }
+
+    .error-msg {
+      color: #FCA5A5;
+      font-size: 13px;
+      text-align: center;
+      display: none;
+    }
+
+    /* Success State */
+    .success-panel {
+      display: none;
+      text-align: center;
+      padding: 26px 18px;
+    }
+
+    .success-panel.show { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .hidden { display: none !important; }
+
+    .success-icon { font-size: 56px; }
+    .success-panel h2 { font-size: 22px; color: var(--gold-1); }
+    .success-panel p { font-size: 14px; color: #CBD5E1; line-height: 1.55; }
+
+    .btn-download {
+      width: 100%;
+      height: 50px;
+      border-radius: 999px;
+      border: 1.5px solid #38BDF8;
+      background: rgba(56, 189, 248, 0.16);
+      color: #E0F2FE;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-again {
+      width: 100%;
+      height: 46px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: transparent;
+      color: #CBD5E1;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="badge">✨ HAPPY NEW YEAR 2027</div>
+      <h1>ส่งรูปเซลฟี่ &amp; คำอวยพรขึ้นจอยักษ์</h1>
+      <p>ถ่ายรูป + พิมพ์คำอธิษฐานปีใหม่ แล้วดูรูปคุณขึ้นจอยักษ์สดๆ!</p>
+    </header>
+
+    <!-- Live Polaroid Preview -->
+    <div class="preview-wrap">
+      <div class="polaroid-preview frame-gold" id="polaroidPreview">
+        <div class="photo-slot" id="photoSlot">
+          <img id="previewImg" alt="ตัวอย่างรูปเซลฟี่" />
+          <div class="photo-placeholder">
+            <div class="ph-icon">📸</div>
+            <p>แตะถ่ายเซลฟี่หรือเลือกรูปด้านล่าง<br />(หรือส่งเฉพาะคำอวยพรก็ได้)</p>
+          </div>
+          <div class="preview-emoji" id="previewEmoji">🎆</div>
+        </div>
+        <div class="preview-msg" id="previewMsg">สวัสดีปีใหม่ 2027 ขอให้มีความสุขมากๆ!</div>
+        <div class="preview-footer">
+          <span id="previewName">— ชื่อของคุณ</span>
+          <span>HNY 2027</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Upload Form -->
+    <form class="panel" id="uploadForm">
+      <!-- Hidden file inputs -->
+      <input id="inputCamera" type="file" accept="image/*" capture="user" class="hidden" />
+      <input id="inputGallery" type="file" accept="image/*" class="hidden" />
+
+      <div class="camera-btns">
+        <button id="btnTakeSelfie" class="btn-cam" type="button">🤳 ถ่ายเซลฟี่</button>
+        <button id="btnPickGallery" class="btn-cam secondary" type="button">🖼️ เลือกรูปในเครื่อง</button>
+      </div>
+
+      <div>
+        <label class="field-label" for="inputName">ชื่อเล่น / ชื่อของคุณ</label>
+        <input id="inputName" class="input-el" type="text" maxlength="28" placeholder="เช่น น้องมายด์, ทีม A, คุณต้น" />
+      </div>
+
+      <div>
+        <label class="field-label" for="inputMessage">คำอวยพร / คำอธิษฐานปีใหม่ 2027</label>
+        <textarea id="inputMessage" class="textarea-el" rows="2" maxlength="120" placeholder="พิมพ์คำอวยพรปีใหม่ที่อยากโชว์บนจอยักษ์..."></textarea>
+        <div class="presets" id="presetChips">
+          <button class="preset-btn" data-txt="สวัสดีปีใหม่ 2027 ขอให้รวยๆ เฮงๆ ตลอดปี!" type="button">💰 รวยๆ เฮงๆ</button>
+          <button class="preset-btn" data-txt="ขอให้สุขภาพแข็งแรง มีความสุขและรอยยิ้มทุกวัน ❤️" type="button">❤️ สุขภาพแข็งแรง</button>
+          <button class="preset-btn" data-txt="ปี 2027 ขอให้สมหวังในทุกเป้าหมายที่ตั้งใจ ✨" type="button">⭐ สมหวังทุกเรื่อง</button>
+          <button class="preset-btn" data-txt="Happy New Year 2027! ขอให้เป็นปีที่ปังที่สุด 🎆" type="button">🎆 ปีนี้ต้องปัง!</button>
+        </div>
+      </div>
+
+      <div>
+        <span class="field-label">เลือกสีกรอบโพลารอยด์</span>
+        <div class="frame-row" id="framePicker">
+          <button class="frame-btn active" data-frame="gold" type="button"><i class="dot-sw" style="background:#F59E0B"></i>ทอง</button>
+          <button class="frame-btn" data-frame="crimson" type="button"><i class="dot-sw" style="background:#EF4444"></i>แดง</button>
+          <button class="frame-btn" data-frame="midnight" type="button"><i class="dot-sw" style="background:#38BDF8"></i>มิดไนท์</button>
+          <button class="frame-btn" data-frame="rose" type="button"><i class="dot-sw" style="background:#EC4899"></i>ชมพู</button>
+        </div>
+      </div>
+
+      <div>
+        <span class="field-label">อีโมจิประดับมุมภาพ</span>
+        <div class="emoji-row" id="emojiPicker">
+          <button class="emoji-btn active" data-emoji="🎆" type="button">🎆</button>
+          <button class="emoji-btn" data-emoji="🥂" type="button">🥂</button>
+          <button class="emoji-btn" data-emoji="💰" type="button">💰</button>
+          <button class="emoji-btn" data-emoji="❤️" type="button">❤️</button>
+          <button class="emoji-btn" data-emoji="🍀" type="button">🍀</button>
+          <button class="emoji-btn" data-emoji="🎉" type="button">🎉</button>
+        </div>
+      </div>
+
+      <p class="error-msg" id="errorMsg"></p>
+
+      <button id="btnSubmit" class="btn-submit" type="submit">
+        <span>🚀</span>
+        <span id="submitText">ส่งรูป &amp; คำอวยพรขึ้นจอยักษ์!</span>
+      </button>
+    </form>
+
+    <!-- Success Confirmation + Download Polaroid Souvenir -->
+    <section class="panel success-panel" id="successPanel">
+      <div class="success-icon">🎉</div>
+      <h2 id="successHeading">ส่งขึ้นจอยักษ์เรียบร้อยแล้ว!</h2>
+      <p id="successDetail">เงยหน้าดูที่จอยักษ์ได้เลย รูปโพลารอยด์และคำอวยพรของคุณกำลังเด้งโชว์แบบเรียลไทม์ ✨</p>
+      <button id="btnSaveSouvenir" class="btn-download" type="button">📥 บันทึกรูปโพลารอยด์เก็บไว้ในเครื่อง</button>
+      <button id="btnSendAnother" class="btn-again" type="button">📸 ส่งรูปหรือคำอวยพรเพิ่มอีกใบ</button>
+    </section>
+  </div>
+
+  <script src="send.js" defer></script>
+</body>
+</html>

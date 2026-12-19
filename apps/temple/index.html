@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>วัดอรุณราชวราราม — มรดกริมเจ้าพระยา (Wat Arun Exhibition)</title>
+
+  <!-- Non-blocking Museum Editorial Thai Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Noto+Serif+Thai:wght@500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Noto+Serif+Thai:wght@500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" /></noscript>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="viewport">
+    <main id="stage" class="stage theme-dark" aria-label="นิทรรศการวัดอรุณราชวราราม">
+
+      <!-- Delicate Top Auto-Slide Hairline Progress -->
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- Persistent Editorial Top Bar -->
+      <header class="top-bar">
+        <span class="top-left"><span class="diamond">✦</span> มรดกริมเจ้าพระยา</span>
+        <span class="top-line" aria-hidden="true"></span>
+        <span class="top-right">WAT ARUN</span>
+      </header>
+
+      <!-- ==================================================================
+           5 EDITORIAL SLIDES (Slow, Serene Auto-Slide Loop)
+           ================================================================== -->
+      <div class="slides-deck" id="slidesDeck">
+
+        <!-- SLIDE 01: วัดอรุณราชวราราม -->
+        <article class="slide is-active" data-index="0" data-theme="dark" data-footnote="ภาพวาดประกอบ">
+          <div class="slide-header center">
+            <p class="eyebrow">บทนำ</p>
+            <h1 class="display-title xl">วัดอรุณ</h1>
+            <p class="subtitle">ราชวรารามราชวรมหาวิหาร</p>
+          </div>
+
+          <figure class="art-stage">
+            <img class="art-img art-arun" src="assets/slide-01-arun.jpg" alt="ภาพวาดพระปรางค์วัดอรุณราชวราราม" decoding="async" />
+          </figure>
+
+          <div class="slide-caption">
+            <div class="divider" aria-hidden="true">
+              <span class="divider-line"></span>
+              <span class="divider-diamond">✦</span>
+              <span class="divider-line"></span>
+            </div>
+            <h2 class="caption-title">พระอารามหลวงริมเจ้าพระยา</h2>
+            <p class="caption-body">
+              วัดเก่าแก่บนฝั่งธนบุรี มีมาตั้งแต่สมัยอยุธยา<br />
+              และเป็นที่รู้จักจากพระปรางค์ที่เห็นได้จากอีกฝั่งแม่น้ำ
+            </p>
+          </div>
+        </article>
+
+        <!-- SLIDE 02: จากวัดมะกอกสู่วัดอรุณ -->
+        <article class="slide slide-timeline" data-index="1" data-theme="light" data-footnote="อ้างอิง: Wat Arun (Wikipedia)">
+          <div class="slide-header left">
+            <p class="eyebrow">ประวัติความเป็นมา</p>
+            <h1 class="display-title lg">จากวัดมะกอก<br />สู่วัดอรุณ</h1>
+            <p class="subtitle">ผ่านสามยุคของราชธานีไทย</p>
+          </div>
+
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <div class="tl-era">
+                <span class="tl-num">01</span>
+                <span class="tl-period">สมัยอยุธยา</span>
+              </div>
+              <div class="tl-content">
+                <h2 class="tl-heading">วัดมะกอก</h2>
+                <p class="tl-desc">
+                  วัดแห่งนี้มีมาตั้งแต่สมัยอยุธยา เดิมเรียกว่า<br />
+                  วัดมะกอก ต่อมาเรียกว่าวัดมะกอกนอก
+                </p>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <div class="tl-era">
+                <span class="tl-num">02</span>
+                <span class="tl-period">สมัยธนบุรี</span>
+              </div>
+              <div class="tl-content">
+                <h2 class="tl-heading">วัดแจ้ง</h2>
+                <p class="tl-desc">
+                  ในรัชสมัยสมเด็จพระเจ้าตากสินมหาราช<br />
+                  วัดแจ้งอยู่ในเขตพระราชวังและเคยเป็นที่<br />
+                  ประดิษฐานพระแก้วมรกต
+                </p>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <div class="tl-era">
+                <span class="tl-num">03</span>
+                <span class="tl-period">รัชกาลที่ 2–3</span>
+              </div>
+              <div class="tl-content">
+                <h2 class="tl-heading">วัดอรุณราชธาราม</h2>
+                <p class="tl-desc">
+                  รัชกาลที่ 2 โปรดให้บูรณะวัดและมีพระราชดำริ<br />
+                  ให้ขยายพระปรางค์ งานก่อสร้างสืบต่อในรัชกาลที่ 3
+                </p>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <div class="tl-era">
+                <span class="tl-num">04</span>
+                <span class="tl-period">รัชกาลที่ 4</span>
+              </div>
+              <div class="tl-content">
+                <h2 class="tl-heading">วัดอรุณราชวราราม</h2>
+                <p class="tl-desc">
+                  รัชกาลที่ 4 พระราชทานนามวัดว่า<br />
+                  วัดอรุณราชวราราม ซึ่งเป็นชื่อที่ใช้มาจนถึงปัจจุบัน
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="era-journey">
+            <span class="diamond">✦</span> อยุธยา &nbsp;→&nbsp; ธนบุรี &nbsp;→&nbsp; รัตนโกสินทร์
+          </div>
+        </article>
+
+        <!-- SLIDE 03: พระปรางค์วัดอรุณ -->
+        <article class="slide" data-index="2" data-theme="dark" data-footnote="ภาพวาดประกอบ">
+          <div class="slide-header center">
+            <p class="eyebrow">สถาปัตยกรรม</p>
+            <h1 class="display-title lg">พระปรางค์<br />วัดอรุณ</h1>
+            <p class="subtitle">มองให้ใกล้กว่ายอดปรางค์</p>
+          </div>
+
+          <figure class="art-stage">
+            <img class="art-img art-mosaic" src="assets/slide-03-mosaic.jpg" alt="ลวดลายกระเบื้องเคลือบและเปลือกหอยบนพระปรางค์วัดอรุณ" loading="eager" decoding="async" />
+          </figure>
+
+          <div class="slide-caption">
+            <div class="divider" aria-hidden="true">
+              <span class="divider-line"></span>
+              <span class="divider-diamond">✦</span>
+              <span class="divider-line"></span>
+            </div>
+            <h2 class="caption-title">ลวดลายจากถ้วยชามและเปลือกหอย</h2>
+            <p class="caption-body">
+              ช่างนำชิ้นกระเบื้องเคลือบและเปลือกหอย<br />
+              มาประดับผิวพระปรางค์เป็นลายดอกไม้และลายประดับ
+            </p>
+            <p class="caption-tags">กระเบื้องเคลือบ &nbsp;•&nbsp; ลายดอกไม้ &nbsp;•&nbsp; เปลือกหอย</p>
+          </div>
+        </article>
+
+        <!-- SLIDE 04: ยักษ์วัดแจ้ง -->
+        <article class="slide" data-index="3" data-theme="light" data-footnote="ภาพวาดประกอบ">
+          <div class="slide-header center">
+            <p class="eyebrow">ศิลปะและเรื่องเล่า</p>
+            <h1 class="display-title lg">ยักษ์วัดแจ้ง</h1>
+            <p class="subtitle">ผู้เฝ้าซุ้มประตูพระอุโบสถ</p>
+          </div>
+
+          <figure class="art-stage">
+            <img class="art-img art-yaksha" src="assets/slide-04-yaksha.jpg" alt="ยักษ์วัดแจ้ง ทศกัณฐ์และสหัสเดชะ" loading="eager" decoding="async" />
+          </figure>
+
+          <div class="slide-caption">
+            <div class="divider" aria-hidden="true">
+              <span class="divider-line"></span>
+              <span class="divider-diamond">✦</span>
+              <span class="divider-line"></span>
+            </div>
+            <h2 class="caption-title">ยักษ์สองตนจากรามเกียรติ์</h2>
+            <p class="caption-body">
+              สังเกตจากสีของใบหน้า: ทศกัณฐ์มีสีเขียว<br />
+              ส่วนสหัสเดชะมีสีขาว ทั้งสองยืนถือกระบองอยู่หน้าซุ้มประตู
+            </p>
+            <p class="caption-tags">ทศกัณฐ์ · สีเขียว &nbsp;&nbsp;•&nbsp;&nbsp; สหัสเดชะ · สีขาว</p>
+          </div>
+        </article>
+
+        <!-- SLIDE 05: ริมแม่น้ำเจ้าพระยา -->
+        <article class="slide" data-index="4" data-theme="teal" data-footnote="ภาพวาดประกอบ">
+          <div class="slide-header center">
+            <p class="eyebrow">วัดอรุณในวันนี้</p>
+            <h1 class="display-title lg">ริมแม่น้ำ<br />เจ้าพระยา</h1>
+            <p class="subtitle">ฝั่งธนบุรี • เขตบางกอกใหญ่</p>
+          </div>
+
+          <figure class="art-stage">
+            <img class="art-img art-river" src="assets/slide-05-river.jpg" alt="วัดอรุณริมแม่น้ำเจ้าพระยายามอาทิตย์อัสดง" loading="eager" decoding="async" />
+          </figure>
+
+          <div class="slide-caption">
+            <div class="divider" aria-hidden="true">
+              <span class="divider-line"></span>
+              <span class="divider-diamond">✦</span>
+              <span class="divider-line"></span>
+            </div>
+            <h2 class="caption-title">ชมวัดจากอีกฝั่งของแม่น้ำ</h2>
+            <p class="caption-body">
+              จากท่าเตียนจะเห็นพระปรางค์เหนือแนวหลังคา<br />
+              และมองเห็นกลุ่มอาคารของวัดที่ตั้งเรียงอยู่ริมน้ำ
+            </p>
+            <p class="caption-tags">ท่าเตียน &nbsp;•&nbsp; แม่น้ำเจ้าพระยา &nbsp;•&nbsp; ฝั่งธนบุรี</p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Persistent Editorial Bottom Bar -->
+      <footer class="bottom-bar">
+        <span class="footer-note" id="footerNote">ภาพวาดประกอบ</span>
+        <nav class="pager-dots" id="pagerDots" aria-label="เลือกสไลด์">
+          <button class="pdot active" type="button" data-slide="0" aria-label="สไลด์ 1"></button>
+          <button class="pdot" type="button" data-slide="1" aria-label="สไลด์ 2"></button>
+          <button class="pdot" type="button" data-slide="2" aria-label="สไลด์ 3"></button>
+          <button class="pdot" type="button" data-slide="3" aria-label="สไลด์ 4"></button>
+          <button class="pdot" type="button" data-slide="4" aria-label="สไลด์ 5"></button>
+        </nav>
+        <span class="page-counter" id="pageCounter">01 / 05</span>
+      </footer>
+
+      <!-- Subtle Pause Toast (appears only when user taps to pause/resume) -->
+      <div class="pause-pill" id="pausePill" aria-live="polite"></div>
+
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

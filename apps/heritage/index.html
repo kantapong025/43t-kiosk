@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Our Heritage — Interactive Company History Timeline (4K Kiosk)</title>
+
+  <!-- Non-blocking Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Prompt:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Prompt:wght@300;400;500;600;700&display=swap" /></noscript>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="viewport">
+    <main id="stage" class="stage" aria-label="Company History & Heritage Timeline">
+
+      <!-- Subtle Architectural Museum Backdrop -->
+      <div class="museum-bg" aria-hidden="true"></div>
+      <div class="museum-frame-lines" aria-hidden="true"></div>
+
+      <!-- Auto-Tour Top Progress Hairline -->
+      <div class="autotour-track" aria-hidden="true">
+        <div class="autotour-bar" id="autoTourBar"></div>
+      </div>
+
+      <!-- Top Corporate Heritage Header -->
+      <header class="top-header">
+        <div class="company-identity">
+          <div class="crest-mark" id="companyInitials">E</div>
+          <div class="company-meta">
+            <div class="heritage-eyebrow" id="companyEyebrow">OUR HERITAGE • EST. 1998</div>
+            <h1 class="company-name" id="companyName">EASYPRINT STUDIO CO., LTD.</h1>
+            <p class="company-tagline" id="companyTagline">จากจุดเริ่มต้นเล็กๆ สู่ผู้นำด้านนวัตกรรมและคุณภาพอย่างยั่งยืน</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="btnAutoTour" class="pill-toggle active" type="button" aria-label="นำชมอัตโนมัติ">
+            <span class="pulse-dot"></span>
+            <span id="autoTourLabel">นำชมอัตโนมัติ</span>
+          </button>
+          <button id="btnFullscreen" class="icon-btn" type="button" aria-label="เต็มหน้าจอ" title="เต็มหน้าจอ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+          <button id="btnSettings" class="icon-btn" type="button" aria-label="แก้ไขข้อมูลบริษัท" title="แก้ไขข้อมูลบริษัท">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Swipeable Heritage Showcase Stage -->
+      <section class="story-stage" id="storyStage" aria-live="polite">
+        <!-- Giant Watermark Era Year -->
+        <div class="era-watermark" id="eraWatermark" aria-hidden="true">1998</div>
+
+        <div class="story-card" id="storyCard">
+          <!-- Top Chapter Meta -->
+          <div class="chapter-meta">
+            <span class="chapter-badge" id="chapterBadge">CHAPTER 01 / 06</span>
+            <span class="era-tag" id="eraTag">จุดเริ่มต้นแห่งแรงบันดาลใจ</span>
+          </div>
+
+          <!-- Editorial Historical Scene Illustration -->
+          <div class="scene-frame" id="sceneFrame">
+            <div class="scene-art" id="sceneArt"></div>
+            <div class="scene-year-chip" id="sceneYearChip">พ.ศ. 2541 • 1998</div>
+          </div>
+
+          <!-- Headline & Narrative -->
+          <div class="story-copy">
+            <h2 class="story-title" id="storyTitle">ก่อตั้งจากห้องแถวเล็กๆ ด้วยความฝันอันยิ่งใหญ่</h2>
+            <p class="story-subtitle" id="storySubtitle">The Humble Beginning — Where Every Craft Began</p>
+            <p class="story-summary" id="storySummary">
+              เริ่มต้นจากความเชื่อที่ว่างานคุณภาพไม่จำเป็นต้องเกิดจากองค์กรขนาดใหญ่ แต่เกิดจากความใส่ใจในทุกรายละเอียด จากโต๊ะทำงานเพียง 2 ตัวและทีมผู้ก่อตั้ง 4 คน
+            </p>
+          </div>
+
+          <!-- Era Growth Metrics (Watch the company grow across decades!) -->
+          <div class="era-metrics" id="eraMetrics">
+            <!-- 3 metric cards injected per era -->
+          </div>
+
+          <!-- Founder Quote Strip -->
+          <blockquote class="founder-quote">
+            <span class="quote-mark">“</span>
+            <p id="founderQuoteText">ความสำเร็จที่ยั่งยืน เริ่มต้นจากความซื่อสัตย์ต่อคุณภาพตั้งแต่งานชิ้นแรก</p>
+          </blockquote>
+
+          <!-- Action Row: Prev / Deep Dive / Next -->
+          <div class="story-controls">
+            <button id="btnPrevEra" class="nav-arrow-btn" type="button" aria-label="ยุคก่อนหน้า">
+              <span>◀</span>
+              <span>ก่อนหน้า</span>
+            </button>
+
+            <button id="btnDeepDive" class="btn-deep-dive" type="button">
+              <span>📖</span>
+              <span>อ่านเรื่องราวเบื้องหลังยุคนี้อย่างละเอียด</span>
+            </button>
+
+            <button id="btnNextEra" class="nav-arrow-btn" type="button" aria-label="ยุคถัดไป">
+              <span>ถัดไป</span>
+              <span>▶</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="swipe-hint" aria-hidden="true">
+          ✦ ปัดซ้าย–ขวา หรือแตะเลือกปีด้านล่างเพื่อย้อนรอยประวัติศาสตร์ ✦
+        </div>
+      </section>
+
+      <!-- Interactive Golden Timeline Scrubber (Bottom) -->
+      <nav class="timeline-dock" aria-label="ไทม์ไลน์ประวัติศาสตร์บริษัท">
+        <div class="timeline-track-wrap">
+          <div class="timeline-line-bg"></div>
+          <div class="timeline-line-fill" id="timelineLineFill"></div>
+          <div class="timeline-nodes" id="timelineNodes">
+            <!-- 6 clickable year nodes injected by app.js -->
+          </div>
+        </div>
+
+        <!-- Company Overall Legacy Summary Strip -->
+        <div class="legacy-strip">
+          <div class="legacy-item">
+            <strong>28+ ปี</strong>
+            <span>แห่งความภาคภูมิใจ</span>
+          </div>
+          <div class="legacy-divider"></div>
+          <div class="legacy-item">
+            <strong>180+ คน</strong>
+            <span>บุคลากรมืออาชีพ</span>
+          </div>
+          <div class="legacy-divider"></div>
+          <div class="legacy-item">
+            <strong>10,000+</strong>
+            <span>โปรเจกต์ที่ส่งมอบ</span>
+          </div>
+          <div class="legacy-divider"></div>
+          <div class="legacy-item">
+            <strong>ISO 9001</strong>
+            <span>มาตรฐานระดับสากล</span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- ====================================================================
+           DEEP-DIVE ARCHIVAL STORY MODAL
+           ==================================================================== -->
+      <section class="modal-backdrop" id="deepDiveModal" aria-hidden="true">
+        <article class="archive-sheet">
+          <div class="archive-header">
+            <div>
+              <div class="archive-year" id="archiveYear">1998 • พ.ศ. 2541</div>
+              <h2 class="archive-title" id="archiveTitle">ก่อตั้งจากห้องแถวเล็กๆ ด้วยความฝันอันยิ่งใหญ่</h2>
+            </div>
+            <button id="btnCloseArchive" class="modal-close-btn" type="button" aria-label="ปิด">✕</button>
+          </div>
+
+          <div class="archive-body">
+            <div class="archive-section">
+              <h3>🏛️ เบื้องหลังจุดเริ่มต้นและเรื่องราวสำคัญ</h3>
+              <p id="archiveStoryFull"></p>
+            </div>
+
+            <div class="archive-section">
+              <h3>✦ เหตุการณ์สำคัญ (Key Milestones)</h3>
+              <ul class="milestone-list" id="archiveMilestones"></ul>
+            </div>
+
+            <div class="archive-quote-box">
+              <p id="archiveQuote"></p>
+              <span id="archiveQuoteAuthor">— คณะผู้ก่อตั้ง</span>
+            </div>
+          </div>
+
+          <div class="archive-footer">
+            <button id="btnArchivePrev" class="btn-outline" type="button">◀ ยุคก่อนหน้า</button>
+            <button id="btnArchiveClose" class="btn-gold" type="button">กลับสู่ไทม์ไลน์</button>
+            <button id="btnArchiveNext" class="btn-outline" type="button">ยุคถัดไป ▶</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ====================================================================
+           STAFF / COMPANY PROFILE EDITOR MODAL
+           ==================================================================== -->
+      <section class="modal-backdrop" id="settingsModal" aria-hidden="true">
+        <div class="settings-sheet">
+          <div class="archive-header">
+            <div>
+              <div class="archive-year">COMPANY PROFILE EDITOR</div>
+              <h2 class="archive-title">ตั้งค่าชื่อบริษัทและประวัติยุคปัจจุบัน</h2>
+            </div>
+            <button id="btnCloseSettings" class="modal-close-btn" type="button" aria-label="ปิด">✕</button>
+          </div>
+
+          <div class="settings-form">
+            <div class="form-row-2">
+              <label class="form-field">
+                <span>ชื่อบริษัท / องค์กร</span>
+                <input id="inputCompanyName" type="text" maxlength="44" />
+              </label>
+              <label class="form-field">
+                <span>ข้อความมุมบน (เช่น OUR HERITAGE • EST. 1998)</span>
+                <input id="inputCompanyEyebrow" type="text" maxlength="36" />
+              </label>
+            </div>
+
+            <label class="form-field">
+              <span>คำขวัญ / วิสัยทัศน์ใต้ชื่อบริษัท</span>
+              <input id="inputCompanyTagline" type="text" maxlength="70" />
+            </label>
+
+            <hr class="form-divider" />
+
+            <div class="form-subhead" id="editingEraLabel">แก้ไขเนื้อหาของยุคที่เลือกอยู่ (1998):</div>
+            <div class="form-row-2">
+              <label class="form-field">
+                <span>ปี ค.ศ.</span>
+                <input id="inputEraYear" type="text" maxlength="10" />
+              </label>
+              <label class="form-field">
+                <span>หัวข้อยุคสมัย</span>
+                <input id="inputEraTitle" type="text" maxlength="54" />
+              </label>
+            </div>
+
+            <label class="form-field">
+              <span>คำอธิบายสรุปหน้าแรก</span>
+              <textarea id="inputEraSummary" rows="3"></textarea>
+            </label>
+
+            <label class="form-field">
+              <span>เรื่องราวเบื้องหลังแบบละเอียด (หน้าอ่านเพิ่มเติม)</span>
+              <textarea id="inputEraFullStory" rows="4"></textarea>
+            </label>
+          </div>
+
+          <div class="archive-footer">
+            <button id="btnResetHistory" class="btn-outline danger" type="button">คืนค่าเริ่มต้นทั้งหมด</button>
+            <button id="btnSaveSettings" class="btn-gold" type="button">บันทึกข้อมูลทันที</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="history-data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

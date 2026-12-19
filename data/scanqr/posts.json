@@ -1,0 +1,25 @@
+{
+  "moderationRequired": false,
+  "posts": [
+    {
+      "id": "post_1797151339477_clwa",
+      "name": "ผู้ร่วมงานปีใหม่",
+      "message": "สวัสดีปีใหม่ 2027 ขอให้มีความสุขมากๆ!",
+      "frame": "gold",
+      "emoji": "🎆",
+      "imageUrl": null,
+      "status": "approved",
+      "createdAt": 1797151339477
+    },
+    {
+      "id": "post_1797145136787_wqri",
+      "name": "กันต์",
+      "message": "สวัสดีปีใหม่ 2027 ขอให้รวยๆ เฮงๆ ตลอดปี!",
+      "frame": "gold",
+      "emoji": "🎆",
+      "imageUrl": "/uploads/p_1797145136786_q7ygt.jpg",
+      "status": "approved",
+      "createdAt": 1797145136787
+    }
+  ]
+}

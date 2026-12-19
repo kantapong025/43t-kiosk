@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Merry Christmas — Interactive Gift Kiosk (MagicPlayer 4K Optimized)</title>
+
+  <!-- Non-blocking Festive Fonts (won't stall MagicPlayer offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Prompt:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Prompt:wght@400;500;600;700&display=swap" /></noscript>
+
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <!-- Viewport Wrapper: auto-scales the ultra-fast 1080x1920 stage cleanly to 2160x3840 (exact 2x GPU scale) -->
+  <div id="viewport">
+    <main id="stage" class="stage" aria-label="Christmas Gift Box Experience">
+
+      <!-- Layered Festive Backdrop -->
+      <div class="bg-sky" aria-hidden="true"></div>
+      <div class="bg-aurora" aria-hidden="true"></div>
+
+      <!-- Ultra-Light Ambient Snow Canvas (270x480 backing buffer, 30fps cap, pauses during box open) -->
+      <canvas id="bgCanvas" class="canvas-layer" width="270" height="480" aria-hidden="true"></canvas>
+
+      <!-- Top Fairy Lights & Hanging Ornaments -->
+      <div class="top-decor" aria-hidden="true">
+        <svg class="garland-svg" viewBox="0 0 1080 210" preserveAspectRatio="none">
+          <defs>
+            <radialGradient id="bulbHaloWarm" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF9DC" stop-opacity="1" />
+              <stop offset="40%" stop-color="#FFE184" stop-opacity="0.65" />
+              <stop offset="100%" stop-color="#FFB84D" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="bulbHaloAmber" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF2CC" stop-opacity="1" />
+              <stop offset="40%" stop-color="#FFA96B" stop-opacity="0.62" />
+              <stop offset="100%" stop-color="#FF7847" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="pineGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E5D3B" />
+              <stop offset="100%" stop-color="#0B2E1D" />
+            </linearGradient>
+          </defs>
+
+          <path d="M-20,0 Q270,105 540,40 Q810,105 1100,0 L1100,-10 L-20,-10 Z" fill="url(#pineGrad)" opacity="0.92" />
+          <path d="M-20,5 Q270,118 540,52 Q810,118 1100,5" fill="none" stroke="#2D7B4E" stroke-width="13" stroke-linecap="round" opacity="0.6" />
+          <path d="M-10,18 Q270,130 540,62 Q810,130 1090,18" fill="none" stroke="#D9B26A" stroke-width="2" opacity="0.7" />
+
+          <g class="fairy-bulbs">
+            <g class="bulb b1"><circle cx="60" cy="43" r="23" fill="url(#bulbHaloWarm)" /><circle cx="60" cy="43" r="6.5" fill="#FFF4C2" /></g>
+            <g class="bulb b2"><circle cx="145" cy="72" r="24" fill="url(#bulbHaloAmber)" /><circle cx="145" cy="72" r="7" fill="#FFE28A" /></g>
+            <g class="bulb b3"><circle cx="230" cy="90" r="23" fill="url(#bulbHaloWarm)" /><circle cx="230" cy="90" r="6.5" fill="#FFF7D6" /></g>
+            <g class="bulb b4"><circle cx="320" cy="93" r="26" fill="url(#bulbHaloAmber)" /><circle cx="320" cy="93" r="7.5" fill="#FFBE85" /></g>
+            <g class="bulb b5"><circle cx="415" cy="83" r="23" fill="url(#bulbHaloWarm)" /><circle cx="415" cy="83" r="6.5" fill="#FFF4C2" /></g>
+            <g class="bulb b6"><circle cx="540" cy="64" r="28" fill="url(#bulbHaloWarm)" /><circle cx="540" cy="64" r="8" fill="#FFF9DE" /></g>
+            <g class="bulb b7"><circle cx="665" cy="83" r="23" fill="url(#bulbHaloWarm)" /><circle cx="665" cy="83" r="6.5" fill="#FFF4C2" /></g>
+            <g class="bulb b8"><circle cx="760" cy="93" r="26" fill="url(#bulbHaloAmber)" /><circle cx="760" cy="93" r="7.5" fill="#FFBE85" /></g>
+            <g class="bulb b9"><circle cx="850" cy="90" r="23" fill="url(#bulbHaloWarm)" /><circle cx="850" cy="90" r="6.5" fill="#FFF7D6" /></g>
+            <g class="bulb b10"><circle cx="935" cy="72" r="24" fill="url(#bulbHaloAmber)" /><circle cx="935" cy="72" r="7" fill="#FFE28A" /></g>
+            <g class="bulb b11"><circle cx="1020" cy="43" r="23" fill="url(#bulbHaloWarm)" /><circle cx="1020" cy="43" r="6.5" fill="#FFF4C2" /></g>
+          </g>
+        </svg>
+
+        <!-- Swaying Hanging Ornaments -->
+        <div class="ornament ornament-left-1">
+          <div class="ornament-string"></div>
+          <div class="ornament-cap"></div>
+          <div class="ornament-ball ball-gold"></div>
+        </div>
+        <div class="ornament ornament-left-2">
+          <div class="ornament-string"></div>
+          <div class="ornament-cap"></div>
+          <div class="ornament-ball ball-ruby"></div>
+        </div>
+        <div class="ornament ornament-right-1">
+          <div class="ornament-string"></div>
+          <div class="ornament-cap"></div>
+          <div class="ornament-ball ball-ruby"></div>
+        </div>
+        <div class="ornament ornament-right-2">
+          <div class="ornament-string"></div>
+          <div class="ornament-cap"></div>
+          <div class="ornament-ball ball-gold"></div>
+        </div>
+      </div>
+
+      <!-- Discreet Kiosk Controls (Top-Right) -->
+      <div class="kiosk-controls">
+        <button id="btnSound" class="icon-btn" type="button" aria-label="เปิด/ปิดเสียง" title="เปิด/ปิดเสียง">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="btnFullscreen" class="icon-btn" type="button" aria-label="เต็มหน้าจอ" title="เต็มหน้าจอ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+        </button>
+        <button id="btnSettings" class="icon-btn" type="button" aria-label="ตั้งค่าร้านค้า" title="ตั้งค่าร้านค้า">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Hero Header -->
+      <header class="hero-header" id="heroHeader">
+        <div class="brand-pill" id="brandPill">
+          <span class="star-dot">✦</span>
+          <span id="brandNameDisplay">SEASON OF JOY &amp; WONDER</span>
+          <span class="star-dot">✦</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-merry">Merry</span>
+          <span class="title-christmas">Christmas</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          แตะเลือกกล่องของขวัญที่ถูกใจ<br />
+          <span class="hero-subtitle-accent">เพื่อเปิดรับคำอวยพรพิเศษสำหรับคุณ</span>
+        </p>
+
+        <div class="touch-hint" aria-hidden="true">
+          <span class="touch-pulse-ring"></span>
+          <span class="touch-hint-icon">👆</span>
+          <span class="touch-hint-text">แตะที่กล่องของขวัญได้เลย</span>
+        </div>
+      </header>
+
+      <!-- 2x3 Interactive Gift Box Grid -->
+      <section class="gift-grid-section" id="giftGridSection" aria-label="เลือกกล่องของขวัญ">
+        <div class="gift-grid" id="giftGrid"></div>
+      </section>
+
+      <!-- Center Stage Overlay (Pure GPU Compositor Opening Sequence) -->
+      <section class="reveal-overlay" id="revealOverlay" aria-hidden="true">
+        <div class="reveal-backdrop" id="revealBackdrop"></div>
+
+        <!-- Soft GPU Golden Halo -->
+        <div class="god-rays" id="godRays" aria-hidden="true"></div>
+
+        <!-- Pure CSS GPU Burst Layer (Zero Canvas Contention during Box Open!) -->
+        <div class="css-burst-layer" id="cssBurstLayer" aria-hidden="true"></div>
+
+        <!-- Center Stage Gift Box Container (Pre-mounted 6 gift pools for 0ms tap hitch) -->
+        <div class="active-gift-stage" id="activeGiftStage"></div>
+
+        <!-- Festive Greeting Card -->
+        <article class="blessing-card" id="blessingCard" role="dialog" aria-modal="true" aria-labelledby="blessingHeading">
+          <div class="card-border-outer">
+            <div class="card-border-inner">
+              <span class="corner-flourish tl" aria-hidden="true">❧</span>
+              <span class="corner-flourish tr" aria-hidden="true">❧</span>
+              <span class="corner-flourish bl" aria-hidden="true">❧</span>
+              <span class="corner-flourish br" aria-hidden="true">❧</span>
+
+              <div class="card-emblem-wrap">
+                <div class="card-emblem" id="cardEmblem">✨</div>
+              </div>
+
+              <div class="card-category-badge" id="cardCategory">พรแห่งความสุข</div>
+
+              <h2 class="card-heading" id="blessingHeading">สุขสันต์วันคริสต์มาส</h2>
+
+              <div class="card-divider" aria-hidden="true">
+                <span class="divider-line"></span>
+                <span class="divider-star">✦</span>
+                <span class="divider-line"></span>
+              </div>
+
+              <p class="card-message-th" id="cardMessageTh">
+                ขอให้เทศกาลคริสต์มาสนี้โอบกอดคุณด้วยความอบอุ่น รอยยิ้ม และความสุขที่เบ่งบานในทุกๆ วัน
+              </p>
+
+              <p class="card-message-en" id="cardMessageEn">
+                May your holidays sparkle with joy, warmth, and wonderful surprises.
+              </p>
+
+              <div class="card-charm-box">
+                <span class="charm-label">ของขวัญใจประจำวันนี้</span>
+                <span class="charm-value" id="cardCharm">✨ พลังงานบวกและข่าวดีที่รอคอย</span>
+              </div>
+
+              <div class="card-signature" id="cardSignature">With Warmest Wishes • Merry Christmas</div>
+
+              <div class="card-actions">
+                <button id="btnPickAnother" class="btn-primary-festive" type="button">
+                  <span class="btn-icon">🎁</span>
+                  <span class="btn-text">เปิดกล่องของขวัญอีกใบ</span>
+                </button>
+              </div>
+
+              <div class="auto-reset-wrap" id="autoResetWrap">
+                <div class="auto-reset-label">
+                  กลับสู่หน้าหลักอัตโนมัติใน <span id="autoResetSeconds">20</span> วินาที
+                </div>
+                <div class="auto-reset-track">
+                  <div class="auto-reset-bar" id="autoResetBar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Lightweight CSS Tap Ripple Container -->
+      <div class="tap-ripple-layer" id="tapRippleLayer" aria-hidden="true"></div>
+
+      <!-- Bottom Snowy Winter Landscape Footer -->
+      <footer class="winter-footer" aria-hidden="true">
+        <svg class="landscape-svg" viewBox="0 0 1080 270" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="snowHill1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E7F1F8" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#0A1D24" stop-opacity="0.88" />
+            </linearGradient>
+            <linearGradient id="snowHill2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F6FAFF" stop-opacity="0.96" />
+              <stop offset="45%" stop-color="#D4E6F2" stop-opacity="0.96" />
+              <stop offset="100%" stop-color="#9CBCD1" stop-opacity="1" />
+            </linearGradient>
+            <linearGradient id="treeDark" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#194B3A" />
+              <stop offset="100%" stop-color="#0A221B" />
+            </linearGradient>
+          </defs>
+
+          <path d="M0,170 Q270,105 560,155 T1080,130 L1080,270 L0,270 Z" fill="url(#snowHill1)" />
+
+          <g fill="url(#treeDark)">
+            <polygon points="60,80 20,180 100,180" />
+            <polygon points="60,57 29,140 91,140" />
+            <polygon points="135,102 100,187 170,187" />
+            <polygon points="135,82 107,152 162,152" />
+            <polygon points="205,122 177,195 232,195" />
+          </g>
+
+          <g fill="url(#treeDark)">
+            <polygon points="1010,75 967,180 1052,180" />
+            <polygon points="1010,50 977,137 1042,137" />
+            <polygon points="930,100 895,187 965,187" />
+            <polygon points="930,80 902,150 957,150" />
+            <polygon points="860,120 832,195 887,195" />
+          </g>
+
+          <g transform="translate(755, 132)">
+            <rect x="10" y="25" width="55" height="40" fill="#1C2C33" />
+            <polygon points="0,27 37,0 75,27" fill="#2A1D24" />
+            <polygon points="0,27 37,0 75,27" fill="none" stroke="#EAF4FC" stroke-width="4" stroke-linejoin="round" />
+            <rect x="19" y="36" width="14" height="14" rx="2" fill="#FFD374" />
+            <rect x="42" y="36" width="14" height="14" rx="2" fill="#FFD374" />
+          </g>
+
+          <path d="M0,190 Q230,155 540,192 T1080,170 L1080,270 L0,270 Z" fill="url(#snowHill2)" />
+          <path d="M0,227 Q310,197 650,225 T1080,212 L1080,270 L0,270 Z" fill="#FFFFFF" opacity="0.92" />
+        </svg>
+
+        <div class="footer-tagline">
+          ✦ แตะหน้าจอเพื่อเปิดของขวัญคริสต์มาส • Interactive 4K Holiday Experience ✦
+        </div>
+      </footer>
+
+      <!-- Staff / Kiosk Settings Modal -->
+      <div class="settings-modal" id="settingsModal" aria-hidden="true">
+        <div class="settings-card">
+          <div class="settings-header">
+            <h3>ตั้งค่าหน้าจอ Kiosk (2160×3840)</h3>
+            <button id="btnCloseSettings" class="settings-close" type="button" aria-label="ปิด">✕</button>
+          </div>
+
+          <div class="settings-body">
+            <label class="setting-field">
+              <span>ชื่อร้านค้า / ชื่องาน (แสดงด้านบนและบนการ์ดคำอวยพร)</span>
+              <input id="inputBrandName" type="text" placeholder="เช่น SEASON OF JOY & WONDER" maxlength="48" />
+            </label>
+
+            <label class="setting-field">
+              <span>เวลารีเซ็ตกลับหน้าแรกอัตโนมัติหลังเปิดการ์ด</span>
+              <select id="selectAutoReset">
+                <option value="12">12 วินาที (ลูกค้าหมุนเวียนเร็ว)</option>
+                <option value="20" selected>20 วินาที (แนะนำ)</option>
+                <option value="35">35 วินาที (มีเวลาถ่ายรูปคู่การ์ด)</option>
+                <option value="0">ปิดการรีเซ็ตอัตโนมัติ</option>
+              </select>
+            </label>
+
+            <label class="setting-field">
+              <span>เพิ่มคำอวยพรพิเศษของร้าน (ไม่บังคับ — คั่นแต่ละคำอวยพรด้วยการขึ้นบรรทัดใหม่)</span>
+              <textarea id="inputCustomBlessings" rows="4" placeholder="ตัวอย่าง: ขอให้ลูกค้าทุกท่านมีความสุขมากๆ และได้รับส่วนลดพิเศษ 10% ที่เคาน์เตอร์!"></textarea>
+            </label>
+
+            <div class="settings-info">
+              โหมดปรับแต่งพิเศษสำหรับ <strong>MagicPlayer 4K (2160×3840)</strong><br />
+              ประมวลผลภายในที่ 1080×1920 ขยายเต็มจอ 2× ด้วย GPU เพื่อความลื่นไหลสูงสุด
+            </div>
+          </div>
+
+          <div class="settings-footer">
+            <button id="btnResetDefaults" class="btn-secondary" type="button">คืนค่าเริ่มต้น</button>
+            <button id="btnSaveSettings" class="btn-save" type="button">บันทึกการตั้งค่า</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="blessings.js?v=5" defer></script>
+  <script src="audio.js?v=5" defer></script>
+  <script src="particles.js?v=5" defer></script>
+  <script src="app.js?v=5" defer></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Happy New Year — Interactive Sky Lantern Wishing Wall</title>
+
+  <!-- Non-blocking Festive Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,600;1,600&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@500;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,600;1,600&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@500;700&display=swap" /></noscript>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="viewport">
+    <main id="stage" class="stage" aria-label="New Year Sky Lantern Wishing Wall">
+
+      <!-- Fullscreen Interactive Night Sky Canvas (540x960 backing buffer -> 60fps MagicPlayer 4K) -->
+      <canvas id="skyCanvas" class="sky-canvas" width="540" height="960"></canvas>
+
+      <!-- Top Header Overlay -->
+      <header class="top-header">
+        <div class="header-left">
+          <div class="event-pill">
+            <span class="spark-icon">✦</span>
+            <span id="eventSubtitle">NEW YEAR WISHING WALL</span>
+            <span class="spark-icon">✦</span>
+          </div>
+          <h1 class="main-title" id="mainTitle">Happy New Year 2027</h1>
+          <p class="sub-caption">แตะโคมลอยบนท้องฟ้าเพื่ออ่านคำอธิษฐาน • หรือปล่อยโคมคำอธิษฐานปีใหม่ของคุณ</p>
+        </div>
+
+        <div class="header-controls">
+          <button id="btnSound" class="ctrl-btn" type="button" aria-label="เปิด/ปิดเสียง" title="เปิด/ปิดเสียง">
+            <svg id="iconSoundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="iconSoundOff" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <button id="btnFullscreen" class="ctrl-btn" type="button" aria-label="เต็มหน้าจอ" title="เต็มหน้าจอ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+          <button id="btnSettings" class="ctrl-btn" type="button" aria-label="ตั้งค่า" title="ตั้งค่า">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Floating Launch Toast Banner -->
+      <div class="launch-toast" id="launchToast" aria-live="polite">
+        <span class="toast-icon">🏮</span>
+        <span id="launchToastText">โคมคำอธิษฐานปีใหม่ของคุณกำลังลอยขึ้นสู่ท้องฟ้าแล้ว!</span>
+      </div>
+
+      <!-- Bottom Call-to-Action Dock -->
+      <footer class="bottom-dock">
+        <div class="lantern-counter-pill">
+          <span class="counter-glow-dot"></span>
+          <span>โคมคำอธิษฐานบนท้องฟ้า: <strong id="lanternCount">12</strong> ดวง</span>
+        </div>
+
+        <button id="btnOpenComposer" class="btn-write-wish" type="button">
+          <span class="btn-pulse-ring"></span>
+          <span class="btn-lantern-emoji">🏮</span>
+          <span class="btn-write-label">
+            <strong>เขียนคำอธิษฐานปีใหม่ &amp; ปล่อยโคมลอย</strong>
+            <small>แตะเพื่อวาดหรือเขียนคำขอพรด้วยนิ้วของคุณ</small>
+          </span>
+        </button>
+      </footer>
+
+      <!-- ====================================================================
+           WISH COMPOSER MODAL (HANDWRITE / DRAW + STICKERS + LANTERN COLOR)
+           ==================================================================== -->
+      <section class="modal-backdrop" id="composerModal" aria-hidden="true">
+        <div class="composer-sheet">
+          <div class="composer-header">
+            <div>
+              <h2>🏮 เขียนคำอธิษฐานปีใหม่บนโคมลอย</h2>
+              <p>ใช้นิ้วเขียนคำขอพร วาดรูป หรือแตะเลือกคำอวยพรสำเร็จรูปได้เลย</p>
+            </div>
+            <button id="btnCloseComposer" class="modal-close-btn" type="button" aria-label="ปิด">✕</button>
+          </div>
+
+          <!-- Lantern Color Selector -->
+          <div class="composer-row">
+            <span class="row-label">สีโคมลอย:</span>
+            <div class="lantern-color-group" id="lanternColorGroup">
+              <button class="lcolor-btn active" data-lcolor="gold" type="button">
+                <i class="lswatch sw-gold"></i>ทองอำพัน
+              </button>
+              <button class="lcolor-btn" data-lcolor="crimson" type="button">
+                <i class="lswatch sw-crimson"></i>แดงมงคล
+              </button>
+              <button class="lcolor-btn" data-lcolor="rose" type="button">
+                <i class="lswatch sw-rose"></i>ชมพูซากุระ
+              </button>
+              <button class="lcolor-btn" data-lcolor="violet" type="button">
+                <i class="lswatch sw-violet"></i>ม่วงราตรี
+              </button>
+            </div>
+          </div>
+
+          <!-- Drawing / Handwriting Pad (Shaped like Illuminated Lantern Paper) -->
+          <div class="pad-frame theme-gold" id="padFrame">
+            <div class="pad-watermark" id="padWatermark">ใช้นิ้วเขียนคำอธิษฐานปีใหม่ตรงนี้ ✍️</div>
+            <canvas id="drawCanvas" width="840" height="560"></canvas>
+            <div class="pad-flame-glow" aria-hidden="true"></div>
+          </div>
+
+          <!-- Drawing Tools: Ink Colors, Brush Sizes, Undo, Clear -->
+          <div class="tools-bar">
+            <div class="ink-palette" id="inkPalette">
+              <button class="ink-btn active" data-color="#24150E" style="background:#24150E" type="button" aria-label="หมึกดำ"></button>
+              <button class="ink-btn" data-color="#B91C1C" style="background:#B91C1C" type="button" aria-label="สีแดง"></button>
+              <button class="ink-btn" data-color="#B45309" style="background:#D97706" type="button" aria-label="สีทอง"></button>
+              <button class="ink-btn" data-color="#1D4ED8" style="background:#1D4ED8" type="button" aria-label="สีน้ำเงิน"></button>
+              <button class="ink-btn" data-color="#047857" style="background:#047857" type="button" aria-label="สีเขียว"></button>
+              <button class="ink-btn" data-color="#BE185D" style="background:#BE185D" type="button" aria-label="สีชมพู"></button>
+            </div>
+
+            <div class="brush-sizes" id="brushSizes">
+              <button class="size-btn" data-size="5" type="button" aria-label="เส้นเล็ก"><span style="width:10px;height:10px"></span></button>
+              <button class="size-btn active" data-size="10" type="button" aria-label="เส้นกลาง"><span style="width:18px;height:18px"></span></button>
+              <button class="size-btn" data-size="18" type="button" aria-label="เส้นใหญ่"><span style="width:26px;height:26px"></span></button>
+            </div>
+
+            <div class="pad-actions">
+              <button id="btnUndo" class="tool-action-btn" type="button">↩ ย้อนกลับ</button>
+              <button id="btnClearPad" class="tool-action-btn danger" type="button">🗑️ ล้างกระดาน</button>
+            </div>
+          </div>
+
+          <!-- Quick New Year Wish Presets & Stickers (Tap to stamp onto the lantern!) -->
+          <div class="presets-section">
+            <div class="presets-label">แตะเพิ่มข้อความปีใหม่ / สติกเกอร์ลงบนโคม:</div>
+            <div class="presets-row" id="presetWishesRow">
+              <button class="preset-chip" data-text="สวัสดีปีใหม่ 2027 ขอให้รวยๆ เฮงๆ!" type="button">💰 รวยๆ เฮงๆ 2027</button>
+              <button class="preset-chip" data-text="ขอให้สุขภาพแข็งแรง มีความสุขทุกวัน" type="button">🌿 สุขภาพแข็งแรง</button>
+              <button class="preset-chip" data-text="ขอให้สมหวังในทุกสิ่งที่ตั้งใจ ✨" type="button">⭐ สมหวังทุกเรื่อง</button>
+              <button class="preset-chip" data-text="ขอให้พบแต่ความรักและคนดีๆ ❤️" type="button">❤️ ความรักสดใส</button>
+              <button class="preset-chip" data-text="การงานก้าวหน้า เงินทองไหลมาเทมา!" type="button">🚀 งานปังเงินพุ่ง</button>
+            </div>
+            <div class="stickers-row" id="stickerRow">
+              <button class="sticker-btn" data-sticker="🎆" type="button">🎆</button>
+              <button class="sticker-btn" data-sticker="✨" type="button">✨</button>
+              <button class="sticker-btn" data-sticker="❤️" type="button">❤️</button>
+              <button class="sticker-btn" data-sticker="🍀" type="button">🍀</button>
+              <button class="sticker-btn" data-sticker="💰" type="button">💰</button>
+              <button class="sticker-btn" data-sticker="🎉" type="button">🎉</button>
+              <button class="sticker-btn" data-sticker="🌟" type="button">🌟</button>
+              <button class="sticker-btn" data-sticker="🥂" type="button">🥂</button>
+            </div>
+          </div>
+
+          <!-- Optional Typed Wish / Signer Name -->
+          <div class="optional-input-row">
+            <input id="inputWishNote" type="text" maxlength="60" placeholder="พิมพ์ข้อความสั้นๆ หรือชื่อของคุณเพิ่มเติมได้ (ไม่บังคับ)" />
+          </div>
+
+          <!-- Launch CTA -->
+          <div class="composer-footer">
+            <button id="btnCancelComposer" class="btn-cancel" type="button">ยกเลิก</button>
+            <button id="btnLaunchLantern" class="btn-launch" type="button">
+              <span>🔥</span>
+              <span>จุดไฟ &amp; ปล่อยโคมขึ้นฟ้า!</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           LANTERN WISH INSPECTOR MODAL (WHEN TAPPING A FLOATING LANTERN)
+           ==================================================================== -->
+      <section class="modal-backdrop" id="inspectModal" aria-hidden="true">
+        <div class="inspect-card">
+          <div class="inspect-header">
+            <span class="inspect-badge" id="inspectBadge">🏮 โคมคำอธิษฐานปีใหม่</span>
+            <button id="btnCloseInspect" class="modal-close-btn" type="button" aria-label="ปิด">✕</button>
+          </div>
+
+          <div class="inspect-preview" id="inspectPreview">
+            <img id="inspectImg" class="inspect-img hidden" alt="ลายมือคำอธิษฐานบนโคมลอย" />
+            <p id="inspectText" class="inspect-text"></p>
+          </div>
+
+          <div class="inspect-meta" id="inspectMeta">ปล่อยขึ้นสู่ท้องฟ้าเมื่อสักครู่</div>
+
+          <div class="inspect-actions">
+            <button id="btnCheerLantern" class="btn-cheer" type="button">
+              <span>❤️</span>
+              <span>ส่งพลังใจให้คำอธิษฐานนี้</span>
+              <strong id="inspectHearts">0</strong>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           STAFF / EVENT SETTINGS MODAL
+           ==================================================================== -->
+      <section class="modal-backdrop" id="settingsModal" aria-hidden="true">
+        <div class="settings-card">
+          <div class="composer-header">
+            <div>
+              <h2>⚙️ ตั้งค่ากำแพงโคมลอยปีใหม่</h2>
+              <p>ปรับชื่ออีเวนต์หรือรีเซ็ตโคมลอยสำหรับวันใหม่</p>
+            </div>
+            <button id="btnCloseSettings" class="modal-close-btn" type="button" aria-label="ปิด">✕</button>
+          </div>
+
+          <div class="settings-body">
+            <label class="setting-field">
+              <span>หัวข้อหลักด้านบน</span>
+              <input id="inputMainTitle" type="text" maxlength="40" placeholder="Happy New Year 2027" />
+            </label>
+            <label class="setting-field">
+              <span>ชื่อร้าน / ชื่องาน (แถบด้านบน)</span>
+              <input id="inputEventSub" type="text" maxlength="48" placeholder="NEW YEAR WISHING WALL" />
+            </label>
+            <div class="settings-danger-box">
+              <div>
+                <strong>ล้างโคมคำอธิษฐานของลูกค้าทั้งหมด</strong>
+                <p>ลบโคมที่ลูกค้าเขียนไว้ทั้งหมดและกลับสู่โคมตัวอย่างเริ่มต้น</p>
+              </div>
+              <button id="btnClearAllLanterns" class="btn-danger-solid" type="button">ล้างโคมทั้งหมด</button>
+            </div>
+          </div>
+
+          <div class="composer-footer">
+            <button id="btnCancelSettings" class="btn-cancel" type="button">ปิด</button>
+            <button id="btnSaveSettings" class="btn-launch" type="button">บันทึกการตั้งค่า</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="audio.js" defer></script>
+  <script src="sky-engine.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,606 @@
+/* ==========================================================================
+   NEW YEAR LIVE POLAROID PHOTO WALL — 1080 × 1920 (2× GPU -> 2160 × 3840)
+   MagicPlayer 4K 60FPS Safe • Zero backdrop-filter • Pure GPU Transitions
+   ========================================================================== */
+
+:root {
+  --stage-w: 1080px;
+  --stage-h: 1920px;
+
+  --bg-deep: #070B18;
+  --gold-1: #FFFBEB;
+  --gold-2: #FBBF24;
+  --gold-3: #D97706;
+  --crimson: #DC2626;
+  --rose: #EC4899;
+
+  --font-display: 'Cinzel Decorative', 'Playfair Display', Georgia, serif;
+  --font-ui: 'Prompt', 'Leelawadee UI', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #03050C;
+  font-family: var(--font-ui);
+  color: #F8FAFC;
+}
+
+#viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #03050C;
+}
+
+.stage {
+  position: relative;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  flex-shrink: 0;
+  transform-origin: center center;
+  background: var(--bg-deep);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   BACKDROP & FAIRY LIGHTS
+   ========================================================================== */
+
+.wall-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 42% at 50% 10%, rgba(251, 191, 36, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 38% at 15% 58%, rgba(236, 72, 153, 0.11) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 38% at 85% 65%, rgba(56, 189, 248, 0.11) 0%, transparent 65%),
+    linear-gradient(180deg, #070B18 0%, #0E1731 48%, #090E20 100%);
+  z-index: 0;
+}
+
+.fairy-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-top: 2px solid rgba(251, 191, 36, 0.35);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.fbulb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFBEB 0%, #FBBF24 55%, rgba(251, 191, 36, 0) 100%);
+  animation: bulbBlink 3s ease-in-out infinite;
+}
+
+.fbulb:nth-child(2n) { animation-delay: 0.9s; }
+.fbulb:nth-child(3n) { animation-delay: 1.8s; }
+
+@keyframes bulbBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ==========================================================================
+   TOP HEADER
+   ========================================================================== */
+
+.wall-header {
+  position: relative;
+  z-index: 10;
+  padding: 36px 40px 14px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.header-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(220, 38, 38, 0.2);
+  border: 1.5px solid rgba(248, 113, 113, 0.55);
+  color: #FECACA;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.live-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #EF4444;
+  animation: livePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.82); }
+}
+
+.count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.14);
+  border: 1.5px solid rgba(251, 191, 36, 0.42);
+  color: var(--gold-1);
+  font-size: 18px;
+}
+
+.count-badge strong {
+  color: var(--gold-2);
+  font-size: 22px;
+}
+
+.wall-title {
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.08;
+  background: linear-gradient(115deg, #FFFBEB 0%, #FDE68A 35%, #F59E0B 72%, #FEF3C7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wall-subtitle {
+  font-size: 23px;
+  color: #CBD5E1;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   LIVE 2×3 POLAROID GALLERY WALL
+   ========================================================================== */
+
+.polaroid-stage {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  min-height: 0;
+  padding: 14px 36px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 24px 28px;
+  height: 1268px;
+  transition: opacity 0.35s ease;
+}
+
+.polaroid-grid.is-fading {
+  opacity: 0;
+}
+
+/* Individual Polaroid Card */
+.polaroid-card {
+  position: relative;
+  border-radius: 20px;
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.48);
+  transition: transform 0.35s ease;
+}
+
+.polaroid-card:nth-child(odd)  { transform: rotate(-1.4deg); }
+.polaroid-card:nth-child(even) { transform: rotate(1.3deg); }
+
+/* 4 Festive Polaroid Frame Themes */
+.frame-gold {
+  background: linear-gradient(180deg, #FFFDF7 0%, #FEF3C7 100%);
+  border: 3px solid #F59E0B;
+  color: #2A190B;
+}
+
+.frame-crimson {
+  background: linear-gradient(180deg, #FFF5F5 0%, #FEE2E2 100%);
+  border: 3px solid #EF4444;
+  color: #450A0A;
+}
+
+.frame-midnight {
+  background: linear-gradient(180deg, #152242 0%, #0D162D 100%);
+  border: 3px solid #38BDF8;
+  color: #F8FAFC;
+}
+
+.frame-rose {
+  background: linear-gradient(180deg, #FFF5FA 0%, #FCE7F3 100%);
+  border: 3px solid #EC4899;
+  color: #500724;
+}
+
+/* Decorative Tape Strip at Top Center */
+.polaroid-card::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 92px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-1deg);
+  background: rgba(251, 191, 36, 0.48);
+  border-radius: 3px;
+}
+
+.pol-photo-box {
+  position: relative;
+  width: 100%;
+  height: 256px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0F172A;
+  flex-shrink: 0;
+}
+
+.pol-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Fallback Festive Graphic when user submits wish without a selfie */
+.pol-text-hero {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 40%, #24386B 0%, #0D1630 100%);
+  color: #FEF3C7;
+}
+
+.pol-text-hero-emoji {
+  font-size: 74px;
+}
+
+.pol-text-hero-tag {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #FBBF24;
+}
+
+.pol-emoji-tag {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(10, 15, 32, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.pol-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 0;
+}
+
+.pol-message {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pol-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  opacity: 0.78;
+  font-weight: 500;
+}
+
+/* Page Indicator Dots */
+.page-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  min-height: 14px;
+}
+
+.pdot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.28);
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.pdot.active {
+  width: 30px;
+  background: var(--gold-2);
+}
+
+/* ==========================================================================
+   BOTTOM SCAN-TO-JOIN QR DOCK
+   ========================================================================== */
+
+.qr-dock {
+  position: relative;
+  z-index: 15;
+  margin: 0 36px 28px;
+  padding: 24px 30px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #131F40 0%, #0B1228 100%);
+  border: 2px solid rgba(251, 191, 36, 0.55);
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-shrink: 0;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.qr-card-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.qr-box-white {
+  padding: 12px;
+  border-radius: 20px;
+  background: #FFFFFF;
+  border: 3px solid var(--gold-2);
+}
+
+#qrCanvas {
+  width: 224px;
+  height: 224px;
+  display: block;
+}
+
+.qr-scan-tag {
+  padding: 4px 18px;
+  border-radius: 999px;
+  background: var(--gold-2);
+  color: #1A1004;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.qr-instructions {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qr-eyebrow {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1.5px solid rgba(251, 191, 36, 0.45);
+  color: var(--gold-1);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.qr-headline {
+  font-size: 36px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.18;
+}
+
+.qr-desc {
+  font-size: 20px;
+  line-height: 1.48;
+  color: #CBD5E1;
+}
+
+.qr-desc strong {
+  color: var(--gold-2);
+}
+
+/* ==========================================================================
+   HERO LIVE SPOTLIGHT OVERLAY (NEW PHOTO ARRIVAL!)
+   ========================================================================== */
+
+.spotlight-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.32s ease, visibility 0s linear 0.34s;
+}
+
+.spotlight-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.32s ease, visibility 0s linear 0s;
+}
+
+.spotlight-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, rgba(28, 22, 52, 0.90) 0%, rgba(4, 7, 18, 0.96) 75%);
+}
+
+.spotlight-banner {
+  position: relative;
+  z-index: 44;
+  padding: 14px 36px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  border: 2px solid #FEF3C7;
+  color: #160D02;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.spotlight-polaroid {
+  position: relative;
+  z-index: 44;
+  width: 780px;
+  border-radius: 30px;
+  padding: 28px 28px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72);
+  transform: translate3d(0, 120px, 0) scale(0.75) rotate(-3deg);
+  transition: transform 0.5s cubic-bezier(0.2, 1.18, 0.34, 1);
+}
+
+.spotlight-overlay.show .spotlight-polaroid {
+  transform: translate3d(0, 0, 0) scale(1) rotate(-1deg);
+}
+
+.sp-photo-wrap {
+  position: relative;
+  width: 100%;
+  height: 700px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0F172A;
+}
+
+.sp-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sp-emoji-badge {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: rgba(10, 15, 32, 0.84);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+}
+
+.sp-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+  padding: 0 12px;
+}
+
+.sp-message {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.42;
+}
+
+.sp-author {
+  font-size: 24px;
+  font-weight: 600;
+  opacity: 0.82;
+}
+
+/* Pure CSS GPU Burst inside Spotlight */
+.spotlight-burst {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 0;
+  height: 0;
+  z-index: 42;
+  pointer-events: none;
+}
+
+.sb-piece {
+  position: absolute;
+  width: 18px;
+  height: 10px;
+  border-radius: 3px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.spotlight-burst.firing .sb-piece {
+  animation: sbFly 1.15s cubic-bezier(0.14, 0.82, 0.25, 1) forwards;
+}
+
+@keyframes sbFly {
+  0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg); }
+  12%  { opacity: 1; }
+  80%  { opacity: 0.9; }
+  100% { opacity: 0; transform: translate3d(var(--tx), var(--ty), 0) scale(1.2) rotate(var(--rot)); }
+}
